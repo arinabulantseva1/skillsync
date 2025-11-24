@@ -11,11 +11,11 @@ const BEDROCK_CONFIG = {
 };
 
 /**
- * Main function to analyze employee profile and generate career recommendations
+ * Main function to analyse employee profile and generate career recommendations
  */
-export async function analyzeEmployeeProfile(formData) {
+export async function analyseEmployeeProfile(formData) {
   try {
-    // Step 1: Extract and normalize skills from employee input
+    // Step 1: Extract and normalise skills from employee input
     const extractedSkills = await extractSkillsFromProfile(formData);
     
     // Step 2: Perform competency-based gap analysis
@@ -24,7 +24,7 @@ export async function analyzeEmployeeProfile(formData) {
     // Step 3: Generate AI-powered insights and recommendations
     const aiInsights = await generateAIInsights(formData, gapAnalysis);
     
-    // Step 4: Create personalized learning roadmap
+    // Step 4: Create personalised learning roadmap
     const learningRecommendations = generateLearningRecommendations(gapAnalysis, formData.timeCommitment);
     
     // Step 5: Calculate readiness score
@@ -38,8 +38,8 @@ export async function analyzeEmployeeProfile(formData) {
       extractedSkills
     };
   } catch (error) {
-    console.error('Error analyzing employee profile:', error);
-    throw new Error('Failed to analyze profile. Please try again.');
+    console.error('Error analysing employee profile:', error);
+    throw new Error('Failed to analyse profile. Please try again.');
   }
 }
 
@@ -48,7 +48,7 @@ export async function analyzeEmployeeProfile(formData) {
  */
 async function extractSkillsFromProfile(formData) {
   const prompt = `
-As an expert HR analyst, analyze this employee profile and extract their current skill levels on a scale of 0-4 (0=None, 1=Basic, 2=Intermediate, 3=Advanced, 4=Expert).
+As an expert HR analyst, analyse this employee profile and extract their current skill levels on a scale of 0-4 (0=None, 1=Basic, 2=Intermediate, 3=Advanced, 4=Expert).
 
 Employee Profile:
 - Department: ${formData.department}
@@ -96,7 +96,7 @@ Only include skills you can reasonably assess from the provided information. Be 
  */
 async function generateAIInsights(formData, gapAnalysis) {
   const prompt = `
-As a senior career development consultant, provide personalized insights for this employee's career progression.
+As a senior career development consultant, provide personalised insights for this employee's career progression.
 
 Employee Context:
 - Name: ${formData.name}
@@ -369,7 +369,7 @@ function generateFallbackChatResponse(message, analysisData) {
   const msg = message.toLowerCase();
   
   if (msg.includes('focus') || msg.includes('priority')) {
-    return "Based on your profile analysis, I recommend focusing on the skills with the biggest impact on your target role. Start with the 'critical' gaps first, as these are essential requirements. Typically, technical skills like system design or specific programming frameworks can be developed through hands-on projects, while leadership skills benefit from mentorship and cross-team collaboration opportunities.";
+    return "Based on your profile analysis, I recommend focusing on the skills with the biggest impact on your target role. Start with the 'critical' gaps first, as these are essential requirements. Typically, technical skills like system design or specific programming frameworks can be developed through hands-on projects, whilst leadership skills benefit from mentorship and cross-team collaboration opportunities.";
   }
   
   if (msg.includes('learn') || msg.includes('develop')) {
@@ -377,7 +377,7 @@ function generateFallbackChatResponse(message, analysisData) {
   }
   
   if (msg.includes('timeline') || msg.includes('time')) {
-    return "Career progression timelines vary, but with focused effort, you can typically see meaningful progress in 6-12 months. Critical skills usually take 2-3 months of dedicated practice, while advanced competencies may require 6+ months. The key is consistent progress and demonstrating growth through visible projects and expanded responsibilities.";
+    return "Career progression timelines vary, but with focused effort, you can typically see meaningful progress in 6-12 months. Critical skills usually take 2-3 months of dedicated practice, whilst advanced competencies may require 6+ months. The key is consistent progress and demonstrating growth through visible projects and expanded responsibilities.";
   }
   
   return "I'm here to help with your career development! You can ask me about skill prioritization, learning strategies, internal opportunities, networking within the company, or any specific career-related challenges you're facing. What would you like to focus on?";

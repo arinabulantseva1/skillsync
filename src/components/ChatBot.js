@@ -16,7 +16,7 @@ const ChatBot = ({ onClose, analysisData }) => {
   const [messages, setMessages] = useState([
     {
       id: 1,
-      text: "Hi! I'm your AI career assistant. I can help you understand your gap analysis and provide personalized recommendations. What would you like to know?",
+      text: "Hi! I'm your AI career assistant. I can help you understand your gap analysis and provide personalised recommendations. What would you like to know?",
       sender: "bot",
       timestamp: new Date(),
     },
@@ -119,11 +119,11 @@ const ChatBot = ({ onClose, analysisData }) => {
       message.includes("interview")
     ) {
       return {
-        text: "🎯 **Job Search Strategy:**\n\n**With Your Current Skills (72% ready):**\n• Apply to mid-level positions now - don't wait for 100%\n• Highlight your leadership + technical combo\n• Target companies that value growth mindset\n\n**Interview Preparation:**\n• Practice system design questions (even basic ones)\n• Prepare leadership examples using STAR method\n• Show enthusiasm for learning Docker/Cloud\n\n**Application Tips:**\n• Mention ongoing Docker learning in cover letters\n• Create a portfolio project using your current skills\n• Network on LinkedIn with people in your target role\n\n**Timeline Suggestion:**\n• Weeks 1-2: Apply while learning Docker\n• Weeks 3-4: Add Docker project to portfolio\n• Month 2: Target more competitive positions\n\nWant help crafting your value proposition?",
+        text: "🎯 **Job Search Strategy:**\n\n**With Your Current Skills (72% ready):**\n• Apply to mid-level positions now - don't wait for 100%\n• Highlight your leadership + technical combo\n• Target companies that value growth mindset\n\n**Interview Preparation:**\n• Practise system design questions (even basic ones)\n• Prepare leadership examples using STAR method\n• Show enthusiasm for learning Docker/Cloud\n\n**Application Tips:**\n• Mention ongoing Docker learning in cover letters\n• Create a portfolio project using your current skills\n• Network on LinkedIn with people in your target role\n\n**Timeline Suggestion:**\n• Weeks 1-2: Apply whilst learning Docker\n• Weeks 3-4: Add Docker project to portfolio\n• Month 2: Target more competitive positions\n\nWant help crafting your value proposition?",
         suggestions: [
           "Portfolio project ideas",
           "Interview prep plan",
-          "LinkedIn optimization",
+          "LinkedIn optimisation",
         ],
       };
     }

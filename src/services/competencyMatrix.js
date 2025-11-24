@@ -17,7 +17,7 @@ export const SKILL_CATEGORIES = {
   DOMAIN: 'domain'
 };
 
-// Core competency framework organized by department and role levels
+// Core competency framework organised by department and role levels
 export const COMPETENCY_MATRIX = {
   engineering: {
     roles: {
@@ -81,7 +81,7 @@ export const COMPETENCY_MATRIX = {
           'Programming Languages': { required: 4, preferred: 4 },
           'System Design': { required: 3, preferred: 4 },
           'Architecture': { required: 3, preferred: 4 },
-          'Performance Optimization': { required: 3, preferred: 4 },
+          'Performance Optimisation': { required: 3, preferred: 4 },
           'Cloud Platforms': { required: 3, preferred: 4 },
           'DevOps & Infrastructure': { required: 3, preferred: 4 },
           'Security': { required: 2, preferred: 3 }
@@ -183,7 +183,7 @@ export const COMPETENCY_MATRIX = {
           'Information Architecture': { required: 2, preferred: 3 }
         },
         business: {
-          'User-Centered Design': { required: 3, preferred: 4 },
+          'User-Centred Design': { required: 3, preferred: 4 },
           'Design Thinking': { required: 3, preferred: 4 },
           'Business Requirements': { required: 2, preferred: 3 }
         },
@@ -201,7 +201,7 @@ export const COMPETENCY_MATRIX = {
         technical: {
           'SQL': { required: 3, preferred: 4 },
           'Python/R': { required: 3, preferred: 4 },
-          'Data Visualization': { required: 3, preferred: 4 },
+          'Data Visualisation': { required: 3, preferred: 4 },
           'Statistical Analysis': { required: 3, preferred: 4 },
           'Excel/Spreadsheets': { required: 3, preferred: 4 }
         },
@@ -246,7 +246,7 @@ export const LEARNING_PATHS = {
   'People Management': {
     basic: ['Management 101 course', 'One-on-one training'],
     intermediate: ['Performance management', 'Feedback skills'],
-    advanced: ['Team scaling', 'Organizational design'],
+    advanced: ['Team scaling', 'Organisational design'],
     expert: ['Executive leadership', 'Culture building']
   }
   // Add more learning paths as needed
@@ -303,11 +303,11 @@ export function assessSkillGap(currentSkills, targetRole, department) {
   return { gaps, strengths, developmentAreas };
 }
 
-// Function to generate personalized learning recommendations
+// Function to generate personalised learning recommendations
 export function generateLearningRecommendations(skillGaps, timeCommitment) {
   const recommendations = [];
   
-  // Prioritize critical gaps first
+  // Prioritise critical gaps first
   Object.entries(skillGaps.gaps).forEach(([category, skills]) => {
     skills.forEach(skillGap => {
       const learningPath = LEARNING_PATHS[skillGap.skill];
